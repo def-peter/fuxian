@@ -991,6 +991,7 @@ export function App(): React.JSX.Element {
       findReturnFocus.current = activeElement instanceof HTMLElement ? activeElement : undefined;
     }
     setFindOpen(true);
+    findInput.current?.focus();
   }, []);
 
   const closeFind = useCallback((): void => {

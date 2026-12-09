@@ -1085,9 +1085,10 @@ test('find highlights matches without changing the finished document selection',
     const window = await electronApp.firstWindow();
     await window.getByRole('button', { name: '打开 Markdown' }).click();
     const finishedDocument = window.frameLocator('iframe[data-finished-document="active"]');
-    await expect(
-      finishedDocument.getByRole('heading', { name: '浮现 Fuxian 富文档展示' }),
-    ).toBeVisible();
+    const documentHeading = finishedDocument.getByRole('heading', {
+      name: '浮现 Fuxian 富文档展示',
+    });
+    await expect(documentHeading).toBeVisible();
 
     await finishedDocument.locator('blockquote').click();
     const selectedText = await finishedDocument.locator('blockquote').evaluate((blockquote) => {
@@ -1116,6 +1117,12 @@ test('find highlights matches without changing the finished document selection',
 
     await window.getByRole('button', { name: '下一个匹配项' }).click();
     await expect(window.locator('[aria-live="polite"]')).toHaveText('2/2');
+
+    await documentHeading.click();
+    await expect(findInput).not.toBeFocused();
+    await window.keyboard.press('Control+f');
+    await expect(findInput).toBeFocused();
+    await expect(findInput).toHaveValue('稳定标题');
 
     await findInput.fill('没有这样的内容');
     await expect(window.locator('[aria-live="polite"]')).toHaveText('0/0');
