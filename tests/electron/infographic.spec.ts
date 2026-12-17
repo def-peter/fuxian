@@ -149,6 +149,20 @@ test('preserves official Infographic capabilities in one sanitized SVG snapshot'
     expect(title.bottom).toBeLessThanOrEqual(description.top);
     expect(title.lines).toBe(1);
     expect(description.lines).toBe(1);
+    // Simulate a wider fallback font without changing the snapshot used for export.
+    const widerLines = await heading.evaluateAll((spans) =>
+      spans.map((span) => {
+        const copy = span.cloneNode(true) as HTMLElement;
+        copy.style.letterSpacing = '2px';
+        span.after(copy);
+        const range = document.createRange();
+        range.selectNodeContents(copy);
+        const lines = range.getClientRects().length;
+        copy.remove();
+        return lines;
+      }),
+    );
+    expect(widerLines).toEqual([1, 1]);
 
     await infographic.getByRole('button', { name: '查看图表源码' }).click();
     const sourceDrawer = window.getByRole('complementary', { name: '图表源码' });

@@ -192,7 +192,15 @@ const render = async (source: string): Promise<string> => {
   let svg: string;
   try {
     svg = await new Promise<string>((resolve, reject) => {
-      infographic.on('loaded', ({ node }) => {
+      infographic.on('loaded', ({ node }: { node: SVGSVGElement }) => {
+        // AntV sizes the heading for explicit line breaks only. A wider fallback
+        // font in the viewer must not add lines after layout. Export strips these roles.
+        const headings = node.querySelectorAll<HTMLElement>(
+          '[data-element-type="title"] > span, [data-element-type="desc"] > span',
+        );
+        for (const heading of headings) {
+          if (heading.style.whiteSpace === 'pre-wrap') heading.style.whiteSpace = 'pre';
+        }
         void exportToSVG(node, { embedResources: true }).then(
           (result) => resolve(result.outerHTML),
           reject,
