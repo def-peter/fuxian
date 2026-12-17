@@ -2,7 +2,7 @@
 name: fuxian-diagram
 description: Create or edit diagrams and charts in Markdown for Fuxian (浮现). Use when writing Fuxian diagram blocks or troubleshooting how the reader renders them.
 metadata:
-  version: '1.2.0'
+  version: '1.2.1'
 ---
 
 # Fuxian Diagram

@@ -15,3 +15,7 @@ Client -> Service : Request
 Service --> Client : Response
 @enduml
 ```
+
+## C4 architecture diagrams
+
+Fuxian renders [C4 Model](https://c4model.com/) diagrams in a regular `plantuml` block when the configured server supports [C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML) through the [PlantUML standard library](https://plantuml.com/stdlib). For a system context diagram, use `!include <C4/C4_Context>` after `@startuml`. If the include fails, check the library on that server.
