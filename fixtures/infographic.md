@@ -175,3 +175,23 @@ data
 theme light
   palette antv
 ```
+
+## 中英文混排与全角空格
+
+```infographic
+infographic list-grid-badge-card
+data
+  title 09　架构现状与风险
+  desc 2026-12-17 核对　·　区分计算、验证和发布
+  lists
+    - label 计算
+    - label 验证
+    - label 发布
+design
+  structure
+    type list-grid
+    columns 3
+  item
+    type badge-card
+    width 282
+```

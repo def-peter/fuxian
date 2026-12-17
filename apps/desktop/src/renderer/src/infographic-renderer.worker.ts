@@ -102,11 +102,13 @@ const setupOfflineDom = (): { container: Element; document: Document } => {
     if (constructor) (globalThis as unknown as Record<string, unknown>)[name] = constructor;
   }
 
-  const canvas = document.createElement('canvas');
-  const canvasPrototype = Object.getPrototypeOf(canvas) as { getContext?: unknown };
-  Object.defineProperty(canvasPrototype, 'getContext', {
+  // LinkeDOM has no layout engine. Give AntV Chromium's font metrics for SVG text
+  // and let it fall back to its own estimates when a 2D context is unavailable.
+  const textContext =
+    typeof OffscreenCanvas === 'undefined' ? null : new OffscreenCanvas(1, 1).getContext('2d');
+  Object.defineProperty(window.HTMLCanvasElement.prototype, 'getContext', {
     configurable: true,
-    value: () => null,
+    value: (type: string) => (type === '2d' ? textContext : null),
   });
 
   const fontSet = new Set<unknown>();

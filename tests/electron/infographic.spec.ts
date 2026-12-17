@@ -6,10 +6,9 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
-const require = createRequire(import.meta.url);
-const electronPath = require('electron') as string;
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const desktopAppPath = resolve(repositoryRoot, 'apps/desktop');
+const electronPath = createRequire(join(desktopAppPath, 'package.json'))('electron') as string;
 const sourcePath = resolve(repositoryRoot, 'fixtures/infographic.md');
 
 test('preserves official Infographic capabilities in one sanitized SVG snapshot', async () => {
@@ -51,7 +50,7 @@ test('preserves official Infographic capabilities in one sanitized SVG snapshot'
     const finishedDocument = window.frameLocator('iframe[data-finished-document="active"]');
     await expect(finishedDocument.getByText('正文应当立即可读')).toBeVisible();
     const tasks = finishedDocument.locator('[data-render-task-kind="infographic"]');
-    await expect(tasks).toHaveCount(9);
+    await expect(tasks).toHaveCount(10);
 
     const infographic = tasks.first();
     await expect(infographic).toHaveAttribute('data-render-state', 'succeeded', {
@@ -130,6 +129,27 @@ test('preserves official Infographic capabilities in one sanitized SVG snapshot'
     await expect(officialResources.locator('defs symbol')).not.toHaveCount(0);
     await expect(officialResources.locator('use')).not.toHaveCount(0);
 
+    const grid = tasks.nth(9);
+    await expect(grid).toHaveAttribute('data-render-state', 'succeeded');
+    const heading = grid
+      .locator('foreignObject > span')
+      .filter({ hasText: /架构现状与风险|区分计算/ });
+    await expect(heading).toHaveCount(2);
+    const [title, description] = await heading.evaluateAll((spans) =>
+      spans.map((span) => {
+        // The SVG box stays one line tall even when the text spills into the next row.
+        const range = document.createRange();
+        range.selectNodeContents(span);
+        const { top, bottom } = range.getBoundingClientRect();
+        return { text: span.textContent, top, bottom, lines: range.getClientRects().length };
+      }),
+    );
+    expect(title.text).toBe('09　架构现状与风险');
+    expect(description.text).toBe('2026-12-17 核对　·　区分计算、验证和发布');
+    expect(title.bottom).toBeLessThanOrEqual(description.top);
+    expect(title.lines).toBe(1);
+    expect(description.lines).toBe(1);
+
     await infographic.getByRole('button', { name: '查看图表源码' }).click();
     const sourceDrawer = window.getByRole('complementary', { name: '图表源码' });
     await expect(sourceDrawer.getByLabel('AntV Infographic 图表源码')).toContainText(
@@ -154,14 +174,9 @@ test('preserves official Infographic capabilities in one sanitized SVG snapshot'
     ).toBe(visibleSnapshot);
     await focusDialog.getByRole('button', { name: '返回文档' }).click();
 
-    const visibleSnapshots = await Promise.all(
-      [0, 1, 2, 3, 4, 5, 6, 7, 8].map((index) =>
-        tasks
-          .nth(index)
-          .locator('.render-task-output > svg')
-          .evaluate((svg) => svg.outerHTML),
-      ),
-    );
+    const visibleSnapshots = await tasks
+      .locator('.render-task-output > svg')
+      .evaluateAll((svgs) => svgs.map((svg) => svg.outerHTML));
     await window.getByRole('button', { name: '导出 PDF' }).click();
     await expect.poll(async () => (await electronApp.windows()).length).toBe(2);
     const exportWindow = (await electronApp.windows()).find((candidate) =>
@@ -177,7 +192,7 @@ test('preserves official Infographic capabilities in one sanitized SVG snapshot'
           );
           const inspect = () => {
             const svgs = [...document.querySelectorAll<SVGElement>(selector)];
-            if (svgs.length === 9) {
+            if (document.documentElement.dataset.exportReady === 'true') {
               globalThis.clearTimeout(timeout);
               resolveSnapshots(svgs.map((svg) => svg.outerHTML));
               return;
@@ -212,6 +227,9 @@ test('preserves official Infographic capabilities in one sanitized SVG snapshot'
     expect(pdfText).toContain('可信插图资源');
     expect(pdfText).toContain('自定义设计与完整主题');
     expect(pdfText).toContain('企业优势列表');
+    // Some Windows PDF fonts map 风 to the CJK radical ⻛ during text extraction.
+    expect(pdfText).toMatch(/09架构现状与[风⻛]险/u);
+    expect(pdfText).toContain('区分计算、验证和发布');
   } finally {
     await electronApp.close();
     await rm(directory, { force: true, recursive: true });
