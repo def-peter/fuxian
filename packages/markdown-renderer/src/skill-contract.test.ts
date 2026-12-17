@@ -31,27 +31,24 @@ describe('Fuxian diagram authoring skill contract', () => {
     },
   );
 
-  it('keeps every published minimal example aligned with recognized render tasks', () => {
-    const syntax = readFileSync(new URL('references/fence-syntax.md', skillRoot), 'utf8');
-    const examples = [...syntax.matchAll(/````markdown\n([\s\S]*?)\n````/gu)].map(
-      ([, markdown]) => markdown ?? '',
+  it('includes a working Markdown fence for each supported diagram engine', () => {
+    expect(new Set(guideExamples.map(({ kind }) => kind))).toEqual(
+      new Set(['mermaid', 'plantuml', 'vega-lite', 'infographic']),
     );
-    const kinds = examples.flatMap((source) =>
-      renderMarkdown({ source }).renderTasks.map((task) => task.kind),
-    );
-
-    expect(kinds).toEqual(['mermaid', 'plantuml', 'vega-lite', 'infographic']);
   });
 
-  it('records D2 and Markmap as unsupported document fences', () => {
-    const capabilities = readFileSync(new URL('references/capabilities.md', skillRoot), 'utf8');
+  it('recognizes the puml alias for the published PlantUML example', () => {
+    const example = guideExamples.find(({ kind }) => kind === 'plantuml');
+    expect.assert(example);
+    const source = example.markdown.replace('```plantuml', '```puml');
 
-    expect(capabilities).toMatch(/\| D2\s+\| none\s+\|[\s\S]*?Unsupported;/u);
-    expect(capabilities).toMatch(/\| Markmap\s+\| none\s+\|[\s\S]*?Unsupported as document/u);
-    expect(
-      renderMarkdown({
-        source: '```d2\na -> b\n```\n\n```markmap\n# A\n## B\n```',
-      }).renderTasks,
-    ).toEqual([]);
+    expect(renderMarkdown({ source }).renderTasks).toMatchObject([
+      { kind: 'plantuml', source: example.source },
+    ]);
+  });
+
+  it.each(['d2', 'markmap', 'vega'])('leaves %s blocks as ordinary code', (language) => {
+    const source = ['```' + language, 'example', '```'].join('\n');
+    expect(renderMarkdown({ source }).renderTasks).toEqual([]);
   });
 });

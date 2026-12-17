@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Turn complex content into readable diagrams without having to choose a diagram engine yourself. This companion skill for [Fuxian](https://github.com/def-peter/fuxian) identifies what needs explaining, chooses an appropriate visual, and produces Markdown diagram source with layout checks.
+Use this companion skill to write Markdown diagrams that [Fuxian](https://github.com/def-peter/fuxian) renders directly. Keep the source alongside your text and edit it without managing separate images.
 
 **[Explore Fuxian](https://github.com/def-peter/fuxian) · [Download the reader](https://github.com/def-peter/fuxian/releases/latest) · [Report an issue](https://github.com/def-peter/fuxian/issues)**
 
@@ -30,24 +30,13 @@ npx skills update
 
 The skill supplies instructions and references. Install Fuxian separately to read the generated Markdown and export it as PDF. Other readers may support only some of the four diagram formats.
 
-## What it does
+## Using the skill
 
-| Your content                                                | Typical choice                                   |
-| ----------------------------------------------------------- | ------------------------------------------------ |
-| Processes, interactions, state changes, architecture        | PlantUML, with the `mars` theme by default       |
-| A Mermaid request or a target environment requiring Mermaid | Mermaid                                          |
-| Comparisons, trends, distributions, correlations            | Vega-Lite, with an Ant Design palette by default |
-| Key points, stages, milestones, visual summaries            | AntV Infographic                                 |
+Mix `plantuml` (also `puml`), `mermaid`, `vega-lite` and `infographic` blocks in one document. Your AI tool chooses the layout and detail level. You can specify any of these formats, a theme or a palette.
 
-Your explicit diagram type, engine, theme, or colors take priority. PlantUML is preferred where it overlaps with Mermaid. Vega-Lite charts use clear colors chosen from the Ant Design palette to suit the data; no hue is the required default for a chart type. Dark or muted fills are used when they have a meaningful purpose or are explicitly requested.
+When both PlantUML and Mermaid fit, the skill prefers PlantUML. New PlantUML diagrams default to `mars` and new Vega-Lite charts to Ant Design colors. Your choices take priority.
 
-For a whole document, the skill selects the important or difficult passages first. It preserves source facts, supplies editable diagram source, and checks syntax and layout when rendering tools are available. If rendering cannot be verified, it reports that limit.
-
-## Languages
-
-Use the skill with Chinese or English requests. Explicit output-language instructions take priority; document edits follow the target document's language, and other tasks follow your request's language. Diagram titles, labels, legends, and explanations follow that choice. Syntax keywords, identifiers, and data fields keep their original spelling.
-
-The agent instructions, detailed references, and example copy are written in English; generated output follows the requested language. Ask explicitly for bilingual labels or separate language versions when needed.
+**Privacy.** Fuxian sends PlantUML source to the configured server, which is public by default. Configure a local or approved private server before opening private diagrams. The other three engines run locally. Infographic may fetch resources from approved services.
 
 ## Try it
 
@@ -68,12 +57,7 @@ Fuxian is a Markdown desktop reader for Windows and macOS. It renders all four d
 ## Documentation
 
 - [Skill instructions](SKILL.md)
-- [Diagram selection guide](references/selection-guide.md)
-- [Fuxian capabilities and rendering limits](references/capabilities.md)
-- Engine references: [PlantUML](references/plantuml.md), [Mermaid](references/mermaid.md), [Vega-Lite](references/vega-lite.md), [Infographic](references/infographic.md)
-- [Official sources and maintenance](references/sources.md)
-
-Project links provide attribution and a reader download path. The skill does not ask agents to insert promotional links into generated diagrams or answers.
+- [PlantUML](references/plantuml.md) · [Mermaid](references/mermaid.md) · [Vega-Lite](references/vega-lite.md) · [AntV Infographic](references/infographic.md)
 
 ## License
 

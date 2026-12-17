@@ -23,7 +23,7 @@
 
 ### 1. Mermaid 异步示例的图文含义不一致
 
-位置：[mermaid/sequence.md](../../skills/fuxian-diagram/references/mermaid/sequence.md)，示例与其后说明。
+位置：[mermaid/sequence.md](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/references/mermaid/sequence.md)，示例与其后说明。
 
 示例先画 Worker 生成文件并向 API 记录成功/失败，再画用户查询结果；正文却说该图“不暗示任务总在第一次查询前完成”。时序图本身表达消息的先后，该说明无法消除图中的排列关系。[官方时序说明](https://mermaid.js.org/syntax/sequenceDiagram.html)
 
@@ -33,7 +33,7 @@
 
 ### 2. Vega-Lite 缺测规则缺少执行细节
 
-位置：[vega-lite/trends.md](../../skills/fuxian-diagram/references/vega-lite/trends.md) 的“误读防护与排版”。现有“不将缺测当零、避免连线掩盖缺口”方向正确，但没有区分“整行不存在”“值为 null”“过滤掉 null”。
+位置：[vega-lite/trends.md](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/references/vega-lite/trends.md) 的“误读防护与排版”。现有“不将缺测当零、避免连线掩盖缺口”方向正确，但没有区分“整行不存在”“值为 null”“过滤掉 null”。
 
 官网规定 `mark.invalid: "filter"` 会让路径连接剩余有效点，断线模式则在无效值处打断路径。[Invalid Data](https://vega.github.io/vega-lite/docs/invalid-data.html)
 
@@ -51,7 +51,7 @@
 
 ### 3. Infographic 关系图需要显式检查 ID 唯一性
 
-位置：[infographic/hierarchy-relations.md](../../skills/fuxian-diagram/references/infographic/hierarchy-relations.md)。已要求 ID 与标签分开、关系引用已定义 ID，但没有明确 ID 唯一约束。
+位置：[infographic/hierarchy-relations.md](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/references/infographic/hierarchy-relations.md)。已要求 ID 与标签分开、关系引用已定义 ID，但没有明确 ID 唯一约束。
 
 官网说明节点没有 ID 时使用 label，重复 ID 按最后一个节点处理。这使同名部门、同名步骤可能混成一个节点。[官方关系数据语法](https://infographic.antv.vision/learn/infographic-syntax)
 
@@ -65,7 +65,7 @@
 
 ### 4. 把版本提示变成具体的官网查阅规则
 
-位置：[capabilities.md](../../skills/fuxian-diagram/references/capabilities.md)、[sources.md](../../skills/fuxian-diagram/references/sources.md)、[mermaid/layout-troubleshooting.md](../../skills/fuxian-diagram/references/mermaid/layout-troubleshooting.md)。
+位置：[capabilities.md](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/references/capabilities.md)、[sources.md](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/references/sources.md)、[mermaid/layout-troubleshooting.md](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/references/mermaid/layout-troubleshooting.md)。
 
 现有文档已说明以目标运行时为准，但缺少一张集中维护的已核查版本表与具体差异例子。Mermaid 官网当前说明 v12 默认内置 ELK，而本地是 11.17.2，应用没有注册额外的布局加载器。不能依据最新官网直接给当前 Fuxian 推荐 v12 的默认布局行为。[官方 Layouts](https://mermaid.js.org/config/layouts.html)
 
@@ -75,7 +75,7 @@ Infographic 官网语法页要求容器尺寸放构造选项；本地 0.2.20 的
 
 ### 5. 补齐主题与可访问描述的最小操作说明
 
-PlantUML 的 mars 默认设置正确，应保留。在 [plantuml/layout-troubleshooting.md](../../skills/fuxian-diagram/references/plantuml/layout-troubleshooting.md) 补一个 mars 加局部 `<style>` 的完整示例，覆盖长标签和字体；按图类型选择 selector。官方正在逐步淘汰 skinparam，但仍保留兼容支持，不能把既有 skinparam 文档判为全部无效。[Styles](https://plantuml.com/style)、[Skinparam 状态](https://plantuml.com/skinparam)
+PlantUML 的 mars 默认设置正确，应保留。在 [plantuml/layout-troubleshooting.md](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/references/plantuml/layout-troubleshooting.md) 补一个 mars 加局部 `<style>` 的完整示例，覆盖长标签和字体；按图类型选择 selector。官方正在逐步淘汰 skinparam，但仍保留兼容支持，不能把既有 skinparam 文档判为全部无效。[Styles](https://plantuml.com/style)、[Skinparam 状态](https://plantuml.com/skinparam)
 
 主题不可用时，官网提供 `help themes` 查询方法；较新服务可用 `%get_all_theme()`。把现有“核实主题支持”补成具体动作，失败后保留用户的明确要求并说明限制。[Themes](https://plantuml.com/theme)
 
@@ -85,7 +85,7 @@ Mermaid 已有局部 frontmatter 示例，但可增加统一配置入口说明�
 
 ### 6. 给失败修复增加明确的终止与交付分支
 
-位置：[validation.md](../../skills/fuxian-diagram/references/validation.md) 及四类排错指南。
+位置：[validation.md](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/references/validation.md) 及四类排错指南。
 
 当前已有错误定位、修复、重渲染，以及无工具时说明未验证的规则。可以进一步改成“触发条件 → 首次修复 → 仍失败如何交付”的三列决策表。建议按以下方式执行：
 
@@ -105,4 +105,4 @@ Mermaid 已有局部 frontmatter 示例，但可增加统一配置入口说明�
 - 本次未重新运行之前 49 个示例的整套视觉 QA，也未做新增 PDF 验证。此次微型核查为 Infographic parser 与 Vega-Lite 数据流/SVG 路径检查。
 - Darwin runtime 措辞扫描对主 SKILL.md 与仓库 README 未发现其指定模式的命中；不把这次扫描扩展声称为所有运行环境均已验证。
 
-建议先处理第 1–3 项，再补版本依据、样式/描述与失败交付。后续 Darwin 对照测试应使用用户确认的 [test-prompts.json](../../skills/fuxian-diagram/test-prompts.json)，所有评分须附实际输出证据。
+建议先处理第 1–3 项，再补版本依据、样式/描述与失败交付。后续 Darwin 对照测试应使用用户确认的 [test-prompts.json](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/test-prompts.json)，所有评分须附实际输出证据。

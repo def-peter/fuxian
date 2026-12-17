@@ -39,12 +39,12 @@ const content = {
       {
         id: 'skill',
         name: '图形创作 Skill',
-        title: '不知道画什么，也可以先交给 AI。',
+        title: '让 AI 把图形直接写进 Markdown。',
         answer:
-          'fuxian-diagram 是浮现的配套 AI Skill。它先理解文档中真正需要解释的内容，再选择 Mermaid、PlantUML、Vega-Lite 或 AntV Infographic，生成可编辑的 Markdown 图形源码。',
+          'fuxian-diagram 帮助 AI 使用浮现能直接渲染的 PlantUML、Mermaid、Vega-Lite 和 AntV Infographic 代码块，并提供兼容性说明与官方文档链接。',
         points: [
           '适合给整篇文档配图，也可以针对某段流程、架构、数据或观点单独作图。',
-          '它会保留来源事实与原有术语；具备渲染环境时，还会检查语法、渲染结果与阅读版面。',
+          '你可以指定主题或配色，也可以让 AI 决定画法。修改图形时直接编辑文档里的代码块即可。',
           '安装后，在支持 Skills 的 AI 工具中直接提出“给这篇文档配图”即可使用。',
         ],
         note: '这是可选的创作辅助能力，不是浮现的运行依赖。不安装 Skill，也能正常阅读已有 Markdown 和图形。',
@@ -162,12 +162,12 @@ const content = {
       {
         id: 'skill',
         name: 'Diagram authoring skill',
-        title: 'Let AI decide what is worth drawing.',
+        title: 'Let AI write diagrams directly in Markdown.',
         answer:
-          'fuxian-diagram is an optional AI skill for Fuxian. It identifies what a document needs to explain, chooses Mermaid, PlantUML, Vega-Lite, or AntV Infographic, and produces editable Markdown diagram source.',
+          'fuxian-diagram helps AI tools write PlantUML, Mermaid, Vega-Lite and AntV Infographic blocks that Fuxian renders directly. It includes compatibility notes and links to official documentation.',
         points: [
           'Use it to illustrate a whole document or a specific process, architecture, dataset, or idea.',
-          'It preserves source facts and terminology, then checks syntax, rendering, and reading layout when those tools are available.',
+          'Specify a theme or palette, or leave the design to your AI tool. Edit the block in the document to update the diagram.',
           'After installation, ask a skills-compatible AI tool to “add diagrams to this document.”',
         ],
         note: 'The skill is an optional authoring aid, not a Fuxian runtime dependency. Existing Markdown and diagrams work without it.',

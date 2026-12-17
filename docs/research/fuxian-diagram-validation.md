@@ -29,7 +29,7 @@
 
 ## 保留的排版证据
 
-`quarter-simple-card` 默认卡片宽度使较长英文标题换行，与说明重叠。示例显式设置卡片宽度为 260 后，四组收益/工作量条件及建议均保留且可读。源码见 [Infographic comparison](../../skills/fuxian-diagram/references/infographic/comparison.md)。
+`quarter-simple-card` 默认卡片宽度使较长英文标题换行，与说明重叠。示例显式设置卡片宽度为 260 后，四组收益/工作量条件及建议均保留且可读。源码见 [Infographic comparison](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/references/infographic/comparison.md)。
 
 修复前：
 

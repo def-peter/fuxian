@@ -15,7 +15,7 @@
 - 主指令明确自定义配色需要可见用途说明；用户指定的主题与配色优先。
 - 通用视觉检查分别核对标签所属连线、颜色与文字说明的对应关系。主题装饰色不要求逐个加图例。
 - PlantUML 排错指南增加修复顺序：检查关联、减少不必要约束、调整组织和方向、必要时尝试并验证折线或拆图。保留真实关系，不通过虚构业务节点或修改 SVG 来修饰结果。
-- 结构图指南增加七条关系的通用数据流示例，展示独立输入、旁路及颜色图例。见 [示例源码](../../skills/fuxian-diagram/references/plantuml/architecture-deployment.md#dataflow-with-labeled-inputs-and-explained-colors)。
+- 结构图指南增加七条关系的通用数据流示例，展示独立输入、旁路及颜色图例。见 [示例源码](https://github.com/def-peter/fuxian/blob/fd3ba666acabc5d5b85c51ca089b51b0c8a0fe61/skills/fuxian-diagram/references/plantuml/architecture-deployment.md#dataflow-with-labeled-inputs-and-explained-colors)。
 
 ## 验证范围
 
